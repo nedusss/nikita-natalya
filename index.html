@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="welcome.webp" as="image" fetchpriority="high">
+<link rel="preload" href="welcome.webp?v=2" as="image" fetchpriority="high">
 <link rel="preload" href="cormorant-ru.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="robots" content="noindex,nofollow">
@@ -248,7 +248,7 @@ html:has(#welcome[open]){overflow:hidden}
 #welcome button{position:relative;display:block;width:min(100%,72svh);aspect-ratio:1169/1280;background:none;margin:0;padding:0;border-radius:0;box-shadow:none;color:inherit;container-type:inline-size;perspective:1600px;touch-action:manipulation}
 #welcome button:focus-visible{outline:none}#welcome button:focus-visible .prompt{text-decoration:underline;text-underline-offset:6px}
 .stationery,.lid,.inside,.front-fold{position:absolute;inset:0;pointer-events:none}
-.stationery,.lid{background:url(welcome.webp) center/100% 100%}
+.stationery,.lid{background:url(welcome.webp?v=2) center/100% 100%}
 .stationery{mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
 .lid{transform-origin:50% 19.5%;clip-path:polygon(4% 19.5%,95.6% 19.5%,95% 25%,93% 29%,71% 50%,71.5% 54%,69% 55%,67.5% 53%,64% 57%,63% 63%,55% 70%,51% 70.5%,43% 69%,37% 62%,36.8% 56%,31.5% 52%,29% 54%,27.7% 52%,28.5% 49%,7% 29%,5% 25%);backface-visibility:hidden;will-change:transform}
 
@@ -288,13 +288,15 @@ html:has(#welcome[open]){overflow:hidden}
 .inside,.reverse-lid{background:linear-gradient(175deg,#798699 17%,#acb8ca 38%,#e0e6f0 60%,#9daabd)}
 .inside{clip-path:inset(19.5% 4.2% 22%)}
 .reverse-lid{clip-path:polygon(4% 19.5%,95.7% 19.5%,94% 27%,91% 31%,53% 64%,50% 65%,47% 64%,8% 31%,5% 26%)}
-.front-fold{clip-path:polygon(4% 20%,5% 26%,8% 30%,46% 65%,50% 66.5%,54% 65%,92% 30%,95% 26%,95.7% 20%,96% 81%,4% 81%);background:radial-gradient(ellipse 32% 28% at 50% 56%,#b5bfd0 28%,transparent 100%),url(welcome.webp) center/100% 100%}
+.front-fold{clip-path:polygon(4% 20%,5% 26%,8% 30%,46% 65%,50% 66.5%,54% 65%,92% 30%,95% 26%,95.7% 20%,96% 81%,4% 81%);background:radial-gradient(ellipse 32% 28% at 50% 56%,#b5bfd0 28%,transparent 100%),url(welcome.webp?v=2) center/100% 100%}
 .opening .front-fold,.opening .inside{transform:translateZ(0)}
 .invitation-card .garland{filter:none}
 .opening .stationery{mask-image:none;clip-path:inset(76% 0 15%)}
 html:has(#welcome[open]:not(.quick)) body>main,html:has(#welcome[open]:not(.quick)) body>header{visibility:hidden}
-.front-fold{background:radial-gradient(ellipse 32% 28% at 50% 56%,#b4bfd2 25%,#acb8cb 66%,transparent 92%),url(welcome.webp) center/100% 100%}
+.front-fold{background:radial-gradient(ellipse 32% 28% at 50% 56%,#b4bfd2 25%,#acb8cb 66%,transparent 92%),url(welcome.webp?v=2) center/100% 100%}
 .opening .stationery{opacity:0}
+html:has(#welcome[open]:not(.opening)) main{display:none}
+
 </style>
 <body>
 <audio id="music" loop preload="none" src="chemtrails.mp3?v=2"></audio>
@@ -571,6 +573,7 @@ cell.textContent=i
 if(i===27){cell.setAttribute('aria-label','27 июня, день свадьбы');cell.innerHTML+='<svg viewBox="0 0 70 60"><path d="M42 55C25 49 1 32 6 16C10 2 28 5 35 21C44 1 64 1 64 17Q64 32 40 56"/></svg>'}
 }
 </script></html>
+
 
 
 
