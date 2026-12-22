@@ -217,7 +217,10 @@ footer{background-image:linear-gradient(#e0ebf5,transparent 26%),url(silk.webp)}
 .phone{color:inherit;white-space:nowrap;letter-spacing:0;font:clamp(16px,5vw,24px) C}
 .hint{display:block;font-size:.84em;margin-top:6px}
 .food{margin-top:24px}
-#rsvp input[type=text]{height:42px}
+#rsvp input[type=text]{display:block;width:100%;height:48px;margin-top:10px;padding:10px 12px;border:1px solid #fff;border-radius:9px;background:#fffefa;color:#172c41;-webkit-text-fill-color:#172c41;caret-color:#172c41;font:400 17px/1.35 Arial,sans-serif;letter-spacing:normal;text-shadow:none;color-scheme:light}
+#rsvp input[type=text]:focus{outline:2px solid white;outline-offset:3px}
+#rsvp input[type=text]::placeholder{color:#516173;-webkit-text-fill-color:#516173;opacity:1;font-size:16px}
+#rsvp .hint{font:400 15px/1.4 Arial,sans-serif;color:white}
 #rsvp{border-radius:50% / 18%}
 .final{display:block;width:94%;height:auto;margin:32px auto;border-radius:50% 50% 4px 4px / 33% 33% 4px 4px;box-shadow:0 0 0 5px #fff9,0 6px 26px #344f6822}
 footer #timer{margin:15px 0 54px}
@@ -232,7 +235,7 @@ header .ribbon{position:absolute;inset:0 0 auto}
 .final{width:100%;margin:12px auto 24px;border-radius:50% 50% 4px 4px / 28% 28% 4px 4px}
 
 #otherDrink{margin-top:7px}
-#otherDrink::placeholder{color:#eef3fa;opacity:.85}
+
 
 
 
@@ -461,8 +464,8 @@ if(!location.hash){
 <time style="font-size:min(9vw,44px)">27.06.2027 / 11:30</time><p>ЗАГС Нефтеюганска<br>1-й микрорайон, 21а</p><a class="map" href="https://yandex.ru/maps/?text=Нефтеюганск%201-й%20микрорайон%2021а" target="_blank" rel="noopener">открыть карту</a></section>
 <div class="rsvp-wrap"><section class="dark" id="rsvp"><h2>Анкета<br>гостя</h2>
 
-<form><label>Ваше имя и фамилия<span class="hint">Если вы будете с парой или семьёй, укажите все имена</span><input type="text" name="guest" maxlength="120" autocomplete="name" required pattern=".*\S.*"></label>
-<p>Подтвердите своё присутствие</p><div id="visit"></div><label class="food">Есть ли у вас аллергия? Если да, то на что?<input type="text" name="allergy" maxlength="300"></label><p>Какие напитки предпочитаете?</p><div id="drink"></div>
+<form><label>Ваше имя и фамилия<span class="hint">Если вы будете с парой или семьёй, укажите все имена</span><input type="text" name="guest" placeholder="Имя и фамилия" maxlength="120" autocomplete="name" required pattern=".*\S.*"></label>
+<p>Подтвердите своё присутствие</p><div id="visit"></div><label class="food">Есть ли у вас аллергия? Если да, то на что?<input type="text" name="allergy" placeholder="Нет или укажите аллерген" maxlength="300"></label><p>Какие напитки предпочитаете?</p><div id="drink"></div>
 <input type="text" name="otherDrink" id="otherDrink" aria-label="Свой вариант напитка" placeholder="Напишите свой вариант" maxlength="160" pattern=".*\S.*" required disabled hidden>
 <button type="submit">Отправить</button><output aria-live="polite"></output></form></section>
 </div><footer id="save-date"><div class="script">Save<br>the date</div><svg class="hearts" viewBox="0 0 940 228" aria-hidden="true">
