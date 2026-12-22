@@ -238,6 +238,8 @@ header .ribbon{position:absolute;inset:0 0 auto}
 
 .plan:not(.playing) #pendant{opacity:0}
 @media(prefers-reduced-motion:reduce){.plan:not(.playing) #pendant{opacity:1}}
+
+#rsvp [hidden]{display:none!important}
 </style>
 <style>@font-face{font-family:Monogram;src:url(great-vibes-latin.woff2)}
 html:has(#welcome[open]){overflow:hidden}
@@ -459,7 +461,10 @@ if(!location.hash){
 <time style="font-size:min(9vw,44px)">27.06.2027 / 11:30</time><p>ЗАГС Нефтеюганска<br>1-й микрорайон, 21а</p><a class="map" href="https://yandex.ru/maps/?text=Нефтеюганск%201-й%20микрорайон%2021а" target="_blank" rel="noopener">открыть карту</a></section>
 <div class="rsvp-wrap"><section class="dark" id="rsvp"><h2>Анкета<br>гостя</h2>
 
-<p>Приём ответов пока закрыт.</p></section>
+<form><label>Ваше имя и фамилия<span class="hint">Если вы будете с парой или семьёй, укажите все имена</span><input type="text" name="guest" maxlength="120" autocomplete="name" required pattern=".*\S.*"></label>
+<p>Подтвердите своё присутствие</p><div id="visit"></div><label class="food">Есть ли у вас аллергия? Если да, то на что?<input type="text" name="allergy" maxlength="300"></label><p>Какие напитки предпочитаете?</p><div id="drink"></div>
+<input type="text" name="otherDrink" id="otherDrink" aria-label="Свой вариант напитка" placeholder="Напишите свой вариант" maxlength="160" pattern=".*\S.*" required disabled hidden>
+<button type="submit">Отправить</button><output aria-live="polite"></output></form></section>
 </div><footer id="save-date"><div class="script">Save<br>the date</div><svg class="hearts" viewBox="0 0 940 228" aria-hidden="true">
 <defs>
 <filter id="soft-edge" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -565,6 +570,87 @@ const animations=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.classList.toggle('offscreen',!entry.isIntersecting)
 })
 for(const el of document.querySelectorAll('body>header,.winter,#rsvp'))animations.observe(el)
+for(const [id,list] of Object.entries({visit:['С удовольствием приду','К сожалению, не смогу'],drink:['Шампанское','Красное вино','Белое вино','Коньяк','Виски','Водка','Безалкогольные напитки','Другое']})){
+ document.getElementById(id).innerHTML=list.map(v=>'<label><input name="'+id+'" type='+(id==='visit'?'radio required':'checkbox')+' value="'+v+'"> '+v+'</label>').join('')
+}
+const form=document.querySelector('form'),out=document.querySelector('output')
+const other=form.elements.otherDrink
+const custom=form.querySelector('input[value="Другое"]')
+custom.setAttribute('aria-controls',other.id)
+function syncOther(){
+ other.hidden=other.disabled=!custom.checked
+}
+custom.addEventListener('change',syncOther)
+window.addEventListener('pageshow',syncOther)
+syncOther()
+form.oninput=()=>out.textContent=''
+const SHEET_URL='https://script.google.com/macros/s/AKfycbx3ckETy3kJhyS213EkVpLDTKRNul__tKb71rsCTJ09Cl8PzTqWv5M2ePj4y89KvJE/exec'
+/* check-start */
+if(SHEET_URL.startsWith('https:')){
+ const section=document.getElementById('rsvp')
+ const notice=document.createElement('p')
+ notice.setAttribute('role','status')
+ notice.textContent='Проверяем связь с таблицей…'
+ const retry=document.createElement('button')
+ retry.type='button'
+ retry.textContent='Повторить'
+ form.before(notice,retry)
+ form.hidden=true
+ retry.hidden=true
+ let checking=false
+ async function connect(){
+  if(checking||!form.hidden)return
+  checking=true
+  retry.hidden=true
+  notice.textContent='Проверяем связь с таблицей…'
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),15000)
+  try{
+   const response=await fetch(SHEET_URL,{cache:'no-store',signal:controller.signal})
+   if(!response.ok||!(await response.text()).includes('подключена к таблице'))throw Error()
+   notice.remove()
+   retry.remove()
+   form.hidden=false
+   window.removeEventListener('online',connect)
+  }catch{
+   notice.textContent='Не удалось подключиться. Попробуйте открыть анкету ещё раз.'
+   retry.hidden=false
+  }finally{clearTimeout(timer);checking=false}
+ }
+ retry.onclick=connect
+ window.addEventListener('online',connect)
+ const preload=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting){preload.disconnect();connect()}
+ },{rootMargin:'1600px 0px'})
+ preload.observe(section)
+}
+/* check-end */
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const submit=form.querySelector('button')
+ if(submit.disabled)return
+ const data=new FormData(form)
+ const guest=data.get('guest').trim()
+ const key='nn2027:'+guest.toLowerCase().replace(/\s+/g,' ')
+ let id
+ try{id=localStorage.getItem(key)}catch{}
+ if(!id||!/^r[a-f0-9]{32}$/.test(id)){
+  id='r'+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+  try{localStorage.setItem(key,id)}catch{}
+ }
+ const body=new URLSearchParams({id,guest,choices:JSON.stringify(data.getAll('drink')),custom:other.disabled?'':other.value.trim(),allergy:data.get('allergy'),visit:data.get('visit'),drinks:data.getAll('drink').map(v=>v==='Другое'?'Другое — '+other.value.trim():v).join(', ')})
+ submit.disabled=true
+ out.textContent='Отправляем…'
+ try{
+  const controller=new AbortController()
+  const timeout=setTimeout(()=>controller.abort(),25000)
+  const response=await fetch(SHEET_URL,{method:'POST',body,signal:controller.signal}).finally(()=>clearTimeout(timeout))
+  if(!response.ok||!(await response.json()).ok)throw Error()
+  out.textContent='Спасибо за ответ!'
+ }catch{
+  out.textContent='Не удалось подтвердить отправку. Попробуйте ещё раз.'
+ }finally{submit.disabled=false}
+}
 for(let i=0,row;i<35;i++){
 if(i%7===0)row=document.querySelector('tbody').insertRow()
 const cell=row.insertCell()
