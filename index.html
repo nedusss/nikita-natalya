@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="welcome.webp" as="image" fetchpriority="high">
+<link rel="preload" href="cormorant-ru.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><title>Никита и Наталья · 27 июня 2027</title>
+<style>
+@font-face{font-family:C;src:url(cormorant-ru.woff2);unicode-range:U+0400-052F}
+@font-face{font-family:C;src:url(cormorant.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:G;src:url(great-vibes-cyrillic.woff2)}
+@font-face{font-family:M;src:url(Montserrat.woff2)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;text-align:center;background:#fffdf8;color:#344f68;font:22px C,serif}
+header{height:100svh;min-height:580px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 32% 65%,#fffefa 3%,transparent 55%),linear-gradient(133deg,#bed8ed,#eef7ff 35%,#adcde6)}
+.photo{position:absolute;right:0;width:49%;height:100%;object-fit:cover;filter:saturate(.74)}
+.cover{position:relative;width:51%;height:100%;display:grid;place-items:center}
+.strand{position:absolute;left:0;top:0;width:100%;height:23%;overflow:visible}
+small{font:500 clamp(10px,1vw,14px) M;letter-spacing:.28em;text-transform:uppercase}
+h1,h2,h3{font-weight:400;margin:0}
+h1{font-size:min(8vw,13svh);line-height:.98;letter-spacing:-.05em;margin:4vh 0 5vh}
+em{display:block;font: .64em/.7 G;color:#7199be}
+.intro{margin-top:9vh}
+.date{display:flex;align-items:center;justify-content:center;gap:20px;font-size:clamp(23px,2.4vw,40px);letter-spacing:.14em}
+.date:before,.date:after{content:"";width:13%;height:1px;background:#9eb6cc}
+.down{position:absolute;bottom:5%;border:1px solid #819db5;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;color:inherit}
+section,footer{padding:90px 6%;position:relative}
+h2{font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-.035em}
+p{max-width:510px;margin:22px auto;line-height:1.4;text-wrap:pretty}
+.calendar{max-width:580px;margin:62px auto 0}
+.month{display:flex;justify-content:space-between;font:clamp(38px,6vw,58px) G,C}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(21px,3vw,29px)}
+td,th{border-block:1px solid #aebfca;height:clamp(42px,8vw,60px);position:relative}
+th{font-size:.77em;font-weight:400}
+td svg{position:absolute;width:100%;height:116%;left:0;top:-7%;stroke:#5285af;fill:none;stroke-width:2.4}
+.blue{background:linear-gradient(125deg,#d2e6f5,#eff7fc,#c8e0f3);border-radius:50% 50% 0 0/50px 50px 0 0}
+article{margin:48px auto 0}
+time{font-size:48px;color:#527da1}
+h3{font-size:34px}
+article p{margin:10px auto}
+.map{display:inline-block;font:13px M;letter-spacing:.04em;color:white;background:#446985;text-decoration:none;padding:15px 25px;border-radius:32px;margin-top:8px}
+.map:hover{background:#304b66}
+details{margin:38px auto 0;max-width:360px}
+summary{cursor:pointer;list-style:none;background:linear-gradient(155deg,transparent 49%,#b4cde1 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(-155deg,transparent 49%,#b4cde1 50%,transparent 51%) right/50% 100% no-repeat,#eef6fc;padding:68px 0;box-shadow:0 10px 24px #52719026}
+summary span{border-radius:40px;padding:14px 22px;background:#486b8b;color:white;font:14px M}
+footer{padding-block:65px}footer h2{margin-top:20px}
+@media(max-aspect-ratio: 9/10),(max-width:700px){
+.cover{width:100%;display:block}
+.photo{width:100%;height:64%;bottom:0;mask-image:linear-gradient(transparent,#000 24%);object-position:50% 40%}
+.intro{position:absolute;top:16%;width:100%;margin:0}
+.strand{height:14%}
+h1{font-size:min(13.6vw,7.6svh);margin:2svh 0}
+.date{font-size:22px}
+.down{left:calc(50% - 23px);background:#fffef0de;bottom:3%;width:46px;height:46px}
+section{padding:66px 5%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>body{max-width:540px;margin:auto;background:#fafaf4;color:#344355;font:22px/1.08 C,serif;box-shadow:0 0 70px #42577833;overflow-x:hidden}
+html{background:#dce7ee}
+body{overflow-x:clip;overflow-y:visible}
+main{overflow-x:clip}
+header{height:max(117svh,770px);background:url(silk.webp) 50% 53%/100% 300%}
+.ribbon{background:#475e74;color:white;white-space:nowrap;font-size:18px;line-height:1.55}
+.ribbon span{display:block;animation:roll 22s linear infinite;width:max-content}
+@keyframes roll{to{transform:translateX(-50%)}}
+.arch{position:absolute;inset:8% 3% 1%;border-radius:50vw 50vw 0 0;background:linear-gradient(#fffffa55,#fffffade 34%,#fffffaaa 59%,transparent);overflow:hidden}
+.photo{height:73%;bottom:0;top:auto;width:100%;object-position:54% 17%;filter:saturate(.6);opacity:.96;mask-image:linear-gradient(transparent,black 19%,black 96%)}
+h1,h2,h3,time,.date,#timer{font-weight:300;letter-spacing:-.07em;text-transform:uppercase}
+h1{position:absolute;top:12%;width:100%;font-size:min(12.9vw,66px,7.3svh);line-height:.93}
+em{font:normal .62em/.72 G;color:inherit;text-transform:none;letter-spacing:0}
+.date{display:block;position:absolute;top:30%;left:0;width:100%;font-size:min(9vw,44px,5svh);line-height:1;letter-spacing:.04em}
+.date:before,.date:after{display:none}
+section{padding:60px 7%}
+#invite{margin-top:-9svh;background:#fafaf4;border-radius:50% 50% 0 0/9svh 9svh 0 0;padding-top:13svh}
+h2{font-size:min(10.6vw,54px);line-height:.96}
+p{font-size:clamp(19px,5.25vw,26px);line-height:1.08;margin:32px auto}
+.ball{position:absolute;border-radius:100%;background:radial-gradient(circle at 29% 26%,white 2%,transparent 14%),radial-gradient(ellipse at 68% 32%,white 5%,transparent 35%),radial-gradient(circle at 57% 77%,#fff,#cad2da 31%,#f9f8ef 49%,#abb4bf 63%,#fffdf7 69%,#a7acb3);box-shadow:4px 8px 12px #33456126;aspect-ratio:1}
+.winter{position:relative;isolation:isolate;container-type:inline-size;margin:20px -8.14% -32px;aspect-ratio:720/1120;--scene:url(pearl-letter.webp) center top/100% auto no-repeat;background:var(--scene);perspective:1600px}
+.winter:before,.lining,.flap,.pocket{content:"";position:absolute;inset:0;pointer-events:none}
+.winter:before{background:linear-gradient(#fafaf4,transparent 11%,transparent 86%,#fafaf4);z-index:6}
+.lining,.pocket{inset:35.1% 5.5% 21% 6.5%;opacity:0;transition:opacity .08s 1.26s}
+.lining{background:linear-gradient(#89919b,#c6cbd0 52%,#a7abb2)}
+.pocket{z-index:2;clip-path:polygon(0 1%,50% 63%,100% 1%,100% 100%,0 100%);background:linear-gradient(135deg,#d9dde1,#abb0b7 65%,#c2c6cb)}
+.pocket:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#d6d9de,#a9adb2);clip-path:polygon(0 100%,50% 42%,100% 100%)}
+.flap{background:var(--scene);transform-origin:center 35.1%;z-index:3;clip-path:polygon(6.5% 35.1%,94.5% 35.1%,94% 39%,92% 42%,63% 62%,63% 67%,60% 70%,55% 72%,46% 72.3%,40% 70%,37% 67%,37% 62%,31% 58%,28% 59%,27% 56%,9% 43%,7% 40%);transition:transform .68s .65s,z-index 0s .98s,clip-path 0s .98s}
+.flap:before{content:"";position:absolute;inset:0;background:linear-gradient(#bdc3ca 35%,#e0e3e7);opacity:0;transition:opacity .06s .96s}
+.winter .seal{position:absolute;inset:35% 5.5% 21% 6.5%;margin:0;width:88%;height:44%;border-radius:0;background:transparent;z-index:4;touch-action:manipulation}
+.seal:focus-visible{outline:2px solid #405776;outline-offset:4px}
+.paper{position:absolute;z-index:1;top:10%;left:10%;width:81%;height:58%;padding-top:6cqw;background:linear-gradient(135deg,#fffefa,#f6f5f0 70%,#dce4ec);outline:3px double #a0adbb;outline-offset:-2.2cqw;box-shadow:0 0 2cqw #283a4b33;transform:translateY(77%);transform-origin:top;clip-path:inset(0 0 63%);opacity:0;font:7.3cqw/1.1 C;transition:transform .72s,clip-path .72s,opacity .12s .5s}
+.paper:before{content:"❄";display:block;font:5cqw Georgia;color:#72869d;margin-bottom:1.6cqw}
+.paper address{font:500 3.45cqw/1.5 M;margin:2cqw 0 3cqw}
+.paper a{position:relative;display:inline-block;background:#405675;color:white;text-decoration:none;padding:2.7cqw 5cqw;border-radius:40px;font:500 3.6cqw M}
+.seal[aria-expanded=true]~.lining,.seal[aria-expanded=true]~.pocket{opacity:1;transition-delay:0s}
+.seal[aria-expanded=true]{clip-path:inset(34% 0 0)}
+.seal[aria-expanded=true]~.flap{transform:rotateX(177deg) scaleY(.88);z-index:0;clip-path:polygon(6.5% 35.1%,94.5% 35.1%,94% 39%,92% 42%,52% 70%,49% 70%,9% 43%,7% 40%);transition:transform .68s,z-index 0s .34s,clip-path 0s .34s}
+.seal[aria-expanded=true]~.flap:before{opacity:1;transition-delay:.31s}
+.seal[aria-expanded=true]~.paper{transform:none;clip-path:inset(0 0 0%);opacity:1;transition-delay:.56s}
+@media(prefers-reduced-motion:reduce){.winter *,.flap:before{transition:none!important}}
+.calendar{margin-top:76px}
+.plan{position:relative;aspect-ratio:390/700;container-type:inline-size;background:linear-gradient(#fafaf4,transparent 23%,transparent 80%,#fafaf4),radial-gradient(ellipse,#fffdf9,#e4e9f1);overflow:hidden}
+.plan h2{padding-top:6cqw;font-size:10.6cqw}
+.plan:after{content:"❄";position:absolute;top:13.57%;left:50%;transform:translate(-50%,-50%);font:6cqw Georgia;color:#72869d}
+.plan svg{position:absolute;width:100%;height:100%;inset:0}
+#pendant{filter:drop-shadow(0 1px 1px #715d5040) drop-shadow(-3px 6px 5px #50433645)}
+.plan article{position:absolute;margin:0;width:48%;left:64%;top:32.14%;transform:translate(-50%,-50%);text-align:center}
+.plan article:nth-of-type(2){left:36%;top:54.71%}
+.plan article:last-of-type{top:77.28%}
+.plan h3{font-size:6.25cqw;line-height:1.04}
+.plan time{font-size:11.8cqw;line-height:1.18}
+@media(prefers-reduced-motion:no-preference){
+ .playing .shine{animation:glint 6s ease-in-out infinite}
+ .playing #pendant{animation:sway 4.8s ease-in-out infinite}
+ @keyframes glint{0%,12%,100%{opacity:0}5%{opacity:.82}}
+ @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+}
+time{font-size:46px;color:inherit}
+.dark{color:#fffcf4;background:#465c71}
+#dress{clip-path:url(#wavy);padding-block:80px}
+
+.script{font:38px/1 G;text-transform:none;letter-spacing:0}
+.map,button{background:#465c71;border-radius:40px;color:white;font:20px C;padding:9px 36px}
+.place{border-top:1px solid #b7c5d3;border-radius:50% 50% 0 0/55px 55px 0 0;background:linear-gradient(#fff,#e1eaf2);padding-bottom:120px}
+form{text-align:left;font-size:20px}
+input[type=text]{font:inherit;width:100%;color:white;background:none;border:0;border-bottom:1px solid white;padding:7px}
+label{display:block;margin:12px 0}
+input{accent-color:#bcd8ed;width:20px;height:20px;vertical-align:middle}
+button{background:#dce9f4;color:#24374a;border:0;display:block;margin:34px auto 0;cursor:pointer}
+footer{background:url(silk.webp) center/100% 100%;padding:180px 5% 110px}
+#timer{display:flex;justify-content:space-between;font-size:min(11vw,56px);margin:65px 0 95px}
+#timer small{display:block;font:18px C;letter-spacing:0;text-transform:none}
+footer{container-type:inline-size}
+footer h2{text-align:right;font-size:5.45cqw;line-height:1.45;text-transform:none;letter-spacing:normal;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.ribbon span{animation:none}}
+
+
+
+
+.garland{position:absolute;inset:27px 0 auto;width:100%;height:auto;pointer-events:none;filter:drop-shadow(1px 3px 2px #405d7b4a)}.ribbon{position:relative;z-index:2}footer{background-size:100% 300%;background-position:50% 53%} @media(min-width:500px){h1{top:14%}.date{top:32%}}
+
+
+
+
+
+
+
+.pocket:after{content:"";position:absolute;inset:0;background:url(pearl-letter.webp) 54% 49.9%/113.64% 260%;mask-image:radial-gradient(ellipse at 50% 56%,transparent 41%,black 54%);opacity:.85;clip-path:polygon(0 11%,50% 81%,100% 11%,100% 100%,0 100%)}
+.winter{overflow:clip}
+
+
+.rsvp-wrap{background:linear-gradient(#e1eaf2,#fafaf4 48%,#e0ebf5);padding:0 3% 30px}
+#rsvp{border-radius:50% / 28%;padding:98px 11% 110px;box-shadow:inset 0 0 0 7px #465c71,inset 0 0 0 8px #cbd9e277}
+
+#rsvp label{display:flex;align-items:center;gap:7px}
+#rsvp form>label{display:block}
+#rsvp input{flex-shrink:0}
+#rsvp button{padding:12px 18px;max-width:100%}
+#rsvp output{display:block;text-align:center;overflow-wrap:anywhere;margin:12px 9% 0;font-size:17px}
+footer{padding-top:90px;background-image:linear-gradient(#e0ebf5,transparent 11%),url(silk.webp);background-size:100% 100%,100% 300%}
+
+
+/* Свет скользит только по видимой части жемчужины. */
+.pearl-light{position:absolute;inset:0 0 64.9%;pointer-events:none;overflow:hidden}
+.pearl-light:before{content:"";position:absolute;left:-9%;top:45%;width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 63% 28%,#fff 0%,#fffefa88 10%,transparent 25%),linear-gradient(115deg,transparent 30%,#fff9 48%,transparent 62%);background-size:100% 100%,300% 100%;mix-blend-mode:screen;opacity:.5}
+@media(prefers-reduced-motion:no-preference){
+ .pearl-light:before{animation:luster 4.8s ease-in-out infinite}
+ .pearl-light{animation:pearlRise 4.8s ease-in-out infinite}
+}
+@keyframes pearlRise{0%,100%{transform:none}50%{transform:translateY(-2.2%) scale(1.025);transform-origin:20% 100%}}
+.pearl-light{background:var(--scene);clip-path:circle(26.5cqw at 17cqw 51cqw)}
+@keyframes luster{
+ 0%,100%{background-position:0 0,100% 0;opacity:.12;transform:translateY(1%)}
+ 45%{background-position:0 0,46% 0;opacity:.95;transform:translateY(-2%)}
+ 82%{background-position:0 0,0 0;opacity:.16}
+}
+section:not(.dark) h2,.plan h2{color:#394f65}
+#invite p,.dark p,.place p,main section p{text-wrap:balance;line-height:1.24}
+.calendar{margin-top:54px}
+.dark{background-color:#465c71;background-image:url(grain.png),linear-gradient(#465c71,#526b82 48%,#465c71);background-blend-mode:soft-light,normal}
+.place{background:linear-gradient(#fafaf4,#e1eaf2);padding-bottom:84px}
+.rsvp-wrap{padding:0 3% 56px;background:linear-gradient(#e1eaf2,#f8f6f1 48%,#e0ebf5)}
+#rsvp{isolation:isolate;background-image:url(grain.png),radial-gradient(ellipse at 25% 14%,#647b91,transparent 52%),linear-gradient(120deg,#43586f,#394f66 65%,#566d82);background-blend-mode:overlay,normal,normal;box-shadow:0 14px 26px -9px #253b5266,inset 2px 3px 4px #fff5,inset -2px -4px 8px #1a2e4580}
+#rsvp:before{content:"";position:absolute;inset:9px;border-radius:inherit;border:1px solid #fff9;box-shadow:0 1px 2px #172a3e88,inset 0 1px 2px #172a3e88;pointer-events:none}
+#rsvp:after{content:"";position:absolute;top:44px;left:calc(50% - 10px);width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 34% 26%,white 8%,#f8f4ec 24%,#b4b6c3 58%,#f5eadd 79%);box-shadow:0 3px 5px #1f324977,0 0 0 2px #eaded488}
+#rsvp h2{text-shadow:0 2px 2px #223a52}
+#rsvp form>p{font-size:23px;border-top:1px solid #fffa;padding-top:20px;margin:26px 0 15px}
+#rsvp input{accent-color:#e8dfd3}
+#rsvp button,.map,.paper a{box-shadow:inset 0 1px 1px #fff7,0 3px 7px #20354a33}
+#rsvp button{background:linear-gradient(155deg,#fffdfa,#e5ebf0);color:#30465d}
+#rsvp button:active{transform:translateY(1px)}
+footer{background-image:linear-gradient(#e0ebf5,transparent 26%),url(silk.webp)}
+
+.hearts{display:block;width:111.112%;margin:24px -5.556% 0}
+.hearts + #timer{margin:28px 0 70px}
+#rsvp form{margin-top:36px}
+#rsvp:after{width:26px;height:26px;left:calc(50% - 13px);top:40px}
+@media(prefers-reduced-motion:no-preference){
+ #rsvp:after{animation:ovalPearl 4s ease-in-out infinite}
+ @keyframes ovalPearl{
+  0%,100%{transform:translateY(3px) rotate(-18deg);filter:brightness(.94)}
+  50%{transform:translateY(-5px) rotate(23deg);filter:brightness(1.13);box-shadow:0 8px 9px #162c4066,0 0 0 2px #f4e3c9bb,0 0 17px #fffa}
+ }
+}
+
+
+.offscreen .ribbon span,.offscreen .pearl-light,.offscreen .pearl-light:before,#rsvp.offscreen:after{animation-play-state:paused}
+.plan{aspect-ratio:390/858}
+.plan:after{top:11.07%;content:"♡"}
+.paper:before{content:"♡"}
+.plan article:first-of-type{top:26.22%}
+.plan article:nth-of-type(2){top:44.64%}
+.plan article:nth-of-type(3){top:63.05%}
+.plan article:last-of-type{top:81.47%;left:36%}
+.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:90%;margin:auto}
+.palette i{border-radius:50%;aspect-ratio:1;background:url(315f1bd6.webp) no-repeat;background-size:379.31% auto;box-shadow:0 2px 6px #14273955}
+.phone{color:inherit;white-space:nowrap;letter-spacing:0;font:clamp(16px,5vw,24px) C}
+.hint{display:block;font-size:.84em;margin-top:6px}
+.food{margin-top:24px}
+#rsvp input[type=text]{height:42px}
+#rsvp{border-radius:50% / 18%}
+.final{display:block;width:94%;height:auto;margin:32px auto;border-radius:50% 50% 4px 4px / 33% 33% 4px 4px;box-shadow:0 0 0 5px #fff9,0 6px 26px #344f6822}
+footer #timer{margin:15px 0 54px}
+
+header{container-type:inline-size;height:auto;min-height:0}
+header .arch{position:relative;inset:auto;margin:11cqw 3% 0;padding-top:51cqw;border-radius:50cqw 50cqw 0 0}
+header .photo{position:static;display:block;width:100%;height:auto;object-fit:contain;filter:none;opacity:1;mask-image:linear-gradient(transparent,black 17%)}
+header h1{top:29cqw;margin:0;font-size:12.4cqw}
+header .date{top:63cqw;font-size:8.6cqw}
+header .ribbon{position:absolute;inset:0 0 auto}
+#invite{margin-top:0;padding-top:min(16vw,86px);border-radius:0}
+.final{width:100%;margin:12px auto 24px;border-radius:50% 50% 4px 4px / 28% 28% 4px 4px}
+
+#otherDrink{margin-top:7px}
+#otherDrink::placeholder{color:#eef3fa;opacity:.85}
+
+
+
+.plan:not(.playing) #pendant{opacity:0}
+@media(prefers-reduced-motion:reduce){.plan:not(.playing) #pendant{opacity:1}}
+</style>
+<style>@font-face{font-family:Monogram;src:url(great-vibes-latin.woff2)}
+html:has(#welcome[open]){overflow:hidden}
+#welcome{position:fixed;inset:0;width:min(540px,100%);height:100%;max-width:none;max-height:none;margin:auto;padding:0;border:none;overflow:hidden;background:#eee3da;color:#514943}
+#welcome::backdrop{background:transparent}
+#welcome[open]{display:grid;place-items:center}
+#welcome:before{content:"";position:absolute;inset:-40px;background:linear-gradient(145deg,#dfd2ca,#f7efe8 40%,#ebddd4 75%,#f9f1ea)}
+#welcome button{position:relative;display:block;width:min(100%,72svh);aspect-ratio:1169/1280;background:none;margin:0;padding:0;border-radius:0;box-shadow:none;color:inherit;container-type:inline-size;perspective:1600px;touch-action:manipulation}
+#welcome button:focus-visible{outline:none}#welcome button:focus-visible .prompt{text-decoration:underline;text-underline-offset:6px}
+.stationery,.lid,.inside,.front-fold{position:absolute;inset:0;pointer-events:none}
+.stationery,.lid{background:url(welcome.webp) center/100% 100%}
+.stationery{mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.lid{transform-origin:50% 19.5%;clip-path:polygon(4% 19.5%,95.6% 19.5%,95% 25%,93% 29%,71% 50%,71.5% 54%,69% 55%,67.5% 53%,64% 57%,63% 63%,55% 70%,51% 70.5%,43% 69%,37% 62%,36.8% 56%,31.5% 52%,29% 54%,27.7% 52%,28.5% 49%,7% 29%,5% 25%);backface-visibility:hidden;will-change:transform}
+
+
+.prompt{position:absolute;top:89%;width:100%;left:0;font:500 clamp(10px,3.2cqw,15px) M;letter-spacing:.13em;text-transform:uppercase}
+.inside,.front-fold,.reverse-lid{width:100%;height:100%;opacity:0;pointer-events:none}
+#welcome.opening .inside,#welcome.opening .front-fold{opacity:1}
+#welcome.opening .lid{animation:unseal .78s cubic-bezier(.34,0,.38,1) forwards,hideSeal .78s steps(1,end) forwards}
+#welcome.opening .prompt{opacity:0;transition:opacity .4s}
+
+@keyframes hideSeal{0%{opacity:1}43%,100%{opacity:0}}
+@keyframes unseal{to{transform:rotateX(162deg)}}
+
+@media(prefers-reduced-motion:reduce){#welcome.opening,#welcome.opening .lid{animation-duration:.01s;animation-delay:0s}}
+
+.reverse-lid{position:absolute;inset:0;transform-origin:50% 19.5%;backface-visibility:hidden;transform:rotateX(180deg) scaleY(-1)}
+#welcome.opening .reverse-lid{opacity:1;animation:openBack .78s cubic-bezier(.34,0,.38,1) forwards}
+@keyframes openBack{to{transform:rotateX(342deg) scaleY(-1)}}
+@media(prefers-reduced-motion:reduce){#welcome.opening .reverse-lid{animation:none}}
+
+
+.arrival{position:absolute;left:0;bottom:85%;width:100%;font:400 min(9.7cqw,5.9svh)/.98 C,serif;letter-spacing:-.05em;text-transform:uppercase;color:#344355}
+#welcome.opening .arrival{opacity:0;transition:opacity .42s}
+#welcome button{margin-top:min(7svh,54px)}
+
+.initials{overflow:visible;position:absolute;width:15.5%;left:41.8%;top:50.5%;color:#88694f;filter:drop-shadow(0 1px 0 #fff9)}
+.invitation-card{position:absolute;overflow:hidden;transform-origin:top center;pointer-events:none;background:transparent;color:#344355;font:22px/1.08 C,serif;opacity:0;will-change:transform}
+.opening .invitation-card{opacity:1}
+.invitation-card .ribbon span,html:has(#welcome[open]) header .ribbon span{animation-play-state:paused}
+.opening .invitation-card .ribbon{opacity:0;animation:showRibbon .36s 1.08s forwards}
+@keyframes showRibbon{to{opacity:1}}
+
+
+
+.card-window{height:100%;overflow:hidden;background:#fafaf4}
+.opening .card-window,.opening .card-window header{will-change:transform}
+.inside,.reverse-lid{background:linear-gradient(175deg,#798699 17%,#acb8ca 38%,#e0e6f0 60%,#9daabd)}
+.inside{clip-path:inset(19.5% 4.2% 22%)}
+.reverse-lid{clip-path:polygon(4% 19.5%,95.7% 19.5%,94% 27%,91% 31%,53% 64%,50% 65%,47% 64%,8% 31%,5% 26%)}
+.front-fold{clip-path:polygon(4% 20%,5% 26%,8% 30%,46% 65%,50% 66.5%,54% 65%,92% 30%,95% 26%,95.7% 20%,96% 81%,4% 81%);background:radial-gradient(ellipse 32% 28% at 50% 56%,#b5bfd0 28%,transparent 100%),url(welcome.webp) center/100% 100%}
+.opening .front-fold,.opening .inside{transform:translateZ(0)}
+.invitation-card .garland{filter:none}
+.opening .stationery{mask-image:none;clip-path:inset(76% 0 15%)}
+html:has(#welcome[open]:not(.quick)) body>main,html:has(#welcome[open]:not(.quick)) body>header{visibility:hidden}
+.front-fold{background:radial-gradient(ellipse 32% 28% at 50% 56%,#b4bfd2 25%,#acb8cb 66%,transparent 92%),url(welcome.webp) center/100% 100%}
+.opening .stationery{opacity:0}
+</style>
+<body>
+<audio id="music" loop preload="none" src="chemtrails.mp3?v=2"></audio>
+<dialog tabindex="-1" id="welcome" aria-label="Свадебное приглашение">
+<button type="button" aria-label="Открыть приглашение Никиты и Натальи">
+<span class="stationery"></span><span class="arrival">Вам пришло<br>приглашение</span><span class="reverse-lid"></span>
+<span class="inside"></span>
+<span class="front-fold"></span>
+<span class="lid"><svg class="initials" viewBox="0 0 120 94" aria-hidden="true"><text x="2" y="55" fill="currentColor" style="font:56px Monogram">N</text><text x="47" y="79" fill="currentColor" style="font:56px Monogram">N</text></svg></span>
+<span class="prompt">Открыть приглашение</span>
+</button>
+</dialog>
+<script>
+const welcome=document.getElementById('welcome')
+const music=document.querySelector('audio#music')
+if(music){
+
+ music.volume=.8
+ // Give the envelope and the portrait priority on cold connections.
+ window.addEventListener('load',()=>{
+  if(music.paused && music.readyState===0 && !starting)music.preload='auto'
+ },{once:true})
+ let starting=false
+ function play(){
+  if(starting || !music.paused)return
+  if(music.error)music.load()
+  starting=true
+  music.play().catch(error=>console.warn('Music playback:',error.message)).finally(()=>{starting=false})
+ }
+ document.addEventListener('click',play,true)
+ document.addEventListener('touchend',play,{passive:true})
+ document.addEventListener('keydown',play,true)
+ // Some WebKit builds pause after the automatic seek back to zero.
+ music.addEventListener('seeked',()=>{
+  if(music.paused && music.currentTime<.1)play()
+ })
+
+}
+if(!location.hash){
+ history.scrollRestoration='manual'
+ window.scrollTo({top:0,behavior:'instant'})
+ welcome.showModal(); welcome.focus({preventScroll:true})
+ const button=welcome.querySelector('button')
+ const dismiss=()=>{if(welcome.open)welcome.close()}
+ welcome.addEventListener('close',()=>welcome.remove(),{once:true})
+ const paper=document.createElement('div')
+ paper.className='invitation-card'
+ paper.setAttribute('aria-hidden','true')
+ paper.inert=true
+ function prepare(){
+  if(!welcome.open||paper.firstChild)return
+  if(!document.querySelector("header .jewels"))return
+  const copy=document.querySelector('header').cloneNode(true)
+  copy.querySelector('#gem').id='intro-gem'
+  copy.querySelector('.jewels').setAttribute('fill','url(#intro-gem)')
+  copy.querySelectorAll('[fill="url(#gem)"]').forEach(el=>el.setAttribute('fill','url(#intro-gem)'))
+  paper.style.cssText='width:'+welcome.clientWidth+'px;height:'+welcome.clientHeight+'px;left:0;top:0';const windowEl=document.createElement('div')
+  windowEl.className='card-window'
+  windowEl.append(copy)
+  paper.append(windowEl)
+  copy.querySelector('img').decode().catch(()=>{})
+  button.querySelector('.front-fold').before(paper)
+ }
+ document.addEventListener('DOMContentLoaded',prepare,{once:true})
+ welcome.addEventListener('close',()=>paper.remove(),{once:true})
+ button.addEventListener('click',()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){dismiss();return}
+  prepare()
+  if(!paper.firstChild){dismiss();return}
+  const box=button.getBoundingClientRect()
+  const w=welcome.clientWidth,h=welcome.clientHeight
+  const start=box.width*.82/w
+  const top=box.top+box.height*.235
+  const drop=h-box.top+box.height*.3
+  const cut=Math.max(0,h-box.height*.54/start)
+  paper.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(box.width-w)/2+'px;top:'+(top-box.top)+'px'
+  window.scrollTo({top:0,behavior:'instant'})
+  if(!button.animate){dismiss();return}
+  welcome.classList.add('opening')
+  const fallback=setTimeout(dismiss,2350)
+  welcome.addEventListener('close',()=>clearTimeout(fallback),{once:true})
+  const timing={duration:1220,delay:390,easing:'cubic-bezier(.36,0,.24,1)',fill:'both'}
+  button.animate([{transform:'translateY(0)'},{transform:'translateY('+drop+'px)'}],timing)
+  const frame=paper.firstChild
+  const slide=(el,y)=>el.animate([{transform:'translateY('+y+'px)'},{transform:'translateY(0)'}],{...timing,duration:820})
+  slide(frame,-cut)
+  slide(frame.firstChild,cut)
+  const pull=paper.animate([
+   {transform:'translateY(0) scale('+start+')'},
+   {transform:'translateY('+(-drop-top)+'px) scale(1)'}
+  ],timing)
+  // On slow renderers, finish the seal and reveal the page without dragging a second full screen.
+  let firstFrame,frames=0
+  function measure(now){
+   if(!welcome.open)return
+   firstFrame??=now
+   const elapsed=now-firstFrame
+   if(elapsed<360){frames++;requestAnimationFrame(measure);return}
+   if(frames*1000<elapsed*24 && pull.currentTime<1200){
+    welcome.classList.add('quick')
+    const fade=welcome.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'})
+    fade.finished.then(dismiss,dismiss)
+   }
+  }
+  requestAnimationFrame(measure)
+  pull.finished.then(dismiss,dismiss)
+  welcome.addEventListener('close',()=>button.getAnimations().forEach(a=>a.cancel()),{once:true})
+ },{once:true})
+ window.addEventListener('hashchange',dismiss,{once:true})
+}
+</script>
+<header><div class="ribbon"><span></span></div>
+<div class="arch"><img class="photo" width="660" height="990" fetchpriority="high" src="7d7655f7.webp" alt="Никита и Наталья"></div>
+<svg class="garland" viewBox="0 0 390 176" aria-hidden="true">
+<defs><radialGradient id="gem" cx=".35" cy=".28" r=".76"><stop stop-color="#fff"/><stop offset=".26" stop-color="#fffefa"/><stop offset=".54" stop-color="#e4ebf2"/><stop offset=".84" stop-color="#9caec2"/><stop offset="1" stop-color="#fffef9"/></radialGradient></defs>
+<g fill="none" stroke="#fff9" stroke-width=".7">
+<path d="M-12 151 Q72 135 116 -14"/>
+<path d="M-8 71 Q49 73 83 -12"/>
+<path d="M151 -17 Q330 132 403 6"/>
+<path d="M249 -15 Q362 126 411 100"/>
+</g><g class="jewels" fill="url(#gem)"></g></svg><h1>Никита<em>и</em>Наталья</h1><div class="date">27.06.2027</div></header>
+<main><section id="invite"><h2>Дорогие родные<br>и близкие!</h2>
+<p>В этот летний день мы станем семьёй. И мы хотим разделить его с теми, кто дорог нашему сердцу — с вами!</p>
+<div class="winter" id="envelope"><i class="pearl-light" aria-hidden="true"></i>
+  <button type="button" class="seal" aria-expanded="false" aria-controls="banquet" aria-label="Открыть карту банкета"></button>
+  <i class="lining"></i><i class="flap"></i><i class="pocket"></i><div class="paper" id="banquet" inert>
+    <div>Кафе «Паприка»</div>
+    <address>Нефтеюганск, ул. Набережная, 18/1</address>
+    <a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Нефтеюганск%20Набережная%2018%2F1">Открыть карту ↗</a>
+  </div>
+  
+</div><div class="calendar"><div class="month">Июнь <span>2027</span></div>
+<table aria-label="Июнь 2027"><thead><tr><th>Пн<th>Вт<th>Ср<th>Чт<th>Пт<th>Сб<th>Вс</tr></thead><tbody></tbody></table></div></section>
+<div class="plan" id="timing"><h2>Тайминг дня</h2>
+<svg viewBox="0 0 390 858" aria-hidden="true">
+<defs>
+<radialGradient id="nacre" cx=".39" cy=".29" r=".73">
+<stop stop-color="#fff"/><stop offset=".23" stop-color="#fffefa"/><stop offset=".46" stop-color="#e0e1e9"/><stop offset=".69" stop-color="#bbb6b5"/><stop offset=".85" stop-color="#ece2d5"/><stop offset="1" stop-color="#fffdf5"/></radialGradient>
+<radialGradient id="pearlShadow"><stop stop-color="#503928" stop-opacity=".43"/><stop offset="1" stop-color="#503928" stop-opacity="0"/></radialGradient><g id="bead"><circle cx="-2" cy="4" r="13" fill="url(#pearlShadow)"/><circle r="8" fill="url(#nacre)"/><ellipse cx="-2.6" cy="-3.5" rx="2.4" ry="1.5" fill="white" transform="rotate(-23)"/><circle cx="4" cy="3" r="1" fill="#fff9"/></g>
+<g id="facet"><path d="M0 -33L4 -25L0 -19L-4 -25Z" fill="#fffcf4" stroke="#ad9881" stroke-width=".8"/><path d="M0 -32L3 -25H0L-3 -25L0 -20" fill="#b9bbc4"/><circle cy="-29" r="1" fill="white"/></g>
+</defs>
+<path id="line" stroke="#c3b6a6" fill="none" d="M393 52 C360 180 66 99 66 225 S324 271 324 383 S70 432 70 541 S320 590 320 699 Q320 754 195 769"/>
+<g id="strand"></g>
+<g transform="translate(195 769)"><g id="pendant"><circle cy="10" r="5" stroke="#bfa88b" fill="none" stroke-width="2"/><g transform="translate(0 39) scale(.91 1)">
+<circle r="26" fill="#c1b09b"/><g id="facets"></g><circle r="20" fill="#f3e5d6" stroke="#ab9580"/><circle r="17.5" fill="url(#nacre)" stroke="#bfa88b"/><ellipse cx="-5" cy="-7" rx="4" ry="3" fill="white"/></g></g></g>
+<g stroke="currentColor" fill="none" stroke-width="1.1" opacity=".85">
+<path d="M335 242v-8q0-12 11-12t11 12v8m-11-34a6 6 0 1 0 .1 0M358 224q12-4 12 10v8m-9-33a6 6 0 1 0 .1 0"/><g transform="translate(36 383)"><circle cx="-5" cy="-3" r="11"/><circle cx="5" cy="3" r="11"/><circle cx="5" cy="3" r="9"/></g>
+<path transform="translate(0 316)" d="M21 363H51L36 382V401M28 401H44M26 369H46"/>
+<path d="M342 520V533Q346 542 350 533V520M346 520V562M361 562V520Q354 523 355 544H361"/>
+<path d="M138 222H159M232 383H253M138 541H159M232 699H253M140 95H174M216 95H250"/>
+</g></svg><article><time>14:00</time><h3>Сбор гостей</h3></article>
+<article><time>15:00</time><h3>Выездная<br>церемония</h3></article>
+<article><time>15:30</time><h3>Начало<br>банкета</h3></article>
+<article><time>20:30</time><h3>After party</h3></article></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="wavy" clipPathUnits="objectBoundingBox"><path d="M0 .03 Q.0625 .085 .125 .03 T.25 .03 .375 .03 .5 .03 .625 .03 .75 .03 .875 .03 1 .03 V.97 Q.9375 .915 .875 .97 T.75 .97 .625 .97 .5 .97 .375 .97 .25 .97 .125 .97 0 .97 Z"/></clipPath></defs></svg><section class="dark" id="dress"><h2>Дресс-код</h2><p>Будем рады, если вы выберете для праздника наряд в пастельных оттенках нашей палитры.</p><div class="palette" role="img" aria-label="15 оттенков атласа от светло-жёлтого до шоколадного, розовые, серебристо-голубые и зелёные тона"><i style="background-position:8.642% 5.081%"></i><i style="background-position:50.000% 5.081%"></i><i style="background-position:91.770% 5.081%"></i><i style="background-position:8.642% 24.797%"></i><i style="background-position:50.000% 24.797%"></i><i style="background-position:91.975% 24.797%"></i><i style="background-position:7.407% 45.528%"></i><i style="background-position:50.000% 45.528%"></i><i style="background-position:91.564% 45.528%"></i><i style="background-position:7.407% 66.565%"></i><i style="background-position:50.000% 66.565%"></i><i style="background-position:91.975% 66.565%"></i><i style="background-position:8.642% 88.313%"></i><i style="background-position:50.000% 88.313%"></i><i style="background-position:91.975% 88.313%"></i></div></section>
+<section><h2>Пожелания</h2><p>Возьмите с собой отличное настроение!</p>
+<i class="ball" style="width:16%;left:-5%"></i><i class="ball" style="width:7%;right:9%"></i>
+<h3 class="script">Сюрпризы</h3><p>Будем рады вашим поздравлениям, активному участию в интерактивах и творческим выступлениям!</p><p>Если хотите подготовить сюрприз, наш ведущий Степан поможет воплотить вашу идею.</p><a class="phone" href="tel:+79220000854">Степан · +7 922 000-08-54</a></section>
+<section class="place"><h2 class="script">Роспись</h2><p>Будем счастливы, если вы разделите с нами этот трогательный момент!</p>
+<time style="font-size:min(9vw,44px)">27.06.2027 / 11:30</time><p>ЗАГС Нефтеюганска<br>1-й микрорайон, 21а</p><a class="map" href="https://yandex.ru/maps/?text=Нефтеюганск%201-й%20микрорайон%2021а" target="_blank" rel="noopener">открыть карту</a></section>
+<div class="rsvp-wrap"><section class="dark" id="rsvp"><h2>Анкета<br>гостя</h2>
+
+<p>Приём ответов пока закрыт.</p></section>
+</div><footer id="save-date"><div class="script">Save<br>the date</div><svg class="hearts" viewBox="0 0 940 228" aria-hidden="true">
+<defs>
+<filter id="soft-edge" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<mask id="heart-string"><path fill="none" stroke="white" stroke-width="33" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-edge)" d="M-10 162C66 190 103 112 202 120S312 212 403 195 Q481 135 489 64C478 13 423 12 397 59C354 7 284 48 330 126Q362 178 403 195 M531 199Q464 131 492 58C520 9 573 26 580 72C659 26 699 161 531 199 Q576 179 614 194C680 190 721 110 812 141S899 180 954 161"/></mask>
+</defs>
+<image href="hearts.webp" width="940" height="228" mask="url(#heart-string)"/>
+</svg><img class="final" loading="lazy" decoding="async" src="f05468e0.webp" width="660" height="990" alt="Никита и Наталья"><p>До регистрации брака</p><div id="timer"></div><h2><span>Мы выбрали друг друга.</span><br><span>А разделить радость этого дня хотим с вами.</span></h2></footer></main>
+<script>
+document.querySelector('.ribbon span').textContent='приглашение на свадьбу • '.repeat(12)
+const seal=document.querySelector('.seal')
+const paper=document.querySelector('#banquet')
+function setEnvelope(open){
+ seal.setAttribute('aria-expanded',String(open))
+ seal.setAttribute('aria-label',open?'Закрыть конверт':'Открыть карту банкета')
+ paper.inert=!open
+}
+seal.addEventListener('click',()=>setEnvelope(paper.inert))
+seal.parentElement.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){setEnvelope(false);seal.focus({preventScroll:true})}
+})
+const jewels=document.querySelector('.jewels')
+document.querySelectorAll('.garland path').forEach((path,k)=>{
+ const length=path.getTotalLength()
+ for(let d=0;d<length;){
+  const r=(k%2?2.4:3.6)+(k%2?1:2.6)*Math.sin(Math.PI*d/length)
+  const {x,y}=path.getPointAtLength(d)
+  jewels.insertAdjacentHTML('beforeend','<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>')
+  d+=2*r+.7
+ }
+})
+const initTiming=new IntersectionObserver(([entry],observer)=>{
+ if(!entry.isIntersecting)return
+ observer.disconnect()
+ const line=document.querySelector('#line')
+const lengthOfString=line.getTotalLength()
+const beadCount=Math.round(lengthOfString/16.2)
+const strand=document.querySelector('#strand')
+for(let i=0;i<=beadCount;i++){
+ const {x,y}=line.getPointAtLength(i*lengthOfString/beadCount)
+ strand.insertAdjacentHTML('beforeend','<g transform="translate('+x+' '+y+')"><use href="#bead"/><circle class="shine" cx="-1" cy="-2" r="6" fill="white" opacity="0" style="animation-delay:'+i*.054+'s"/></g>')
+}
+for(let i=0;i<20;i++)document.querySelector('#facets').insertAdjacentHTML('beforeend','<use href="#facet" transform="rotate('+i*18+')"/>')
+const plan=document.querySelector('.plan')
+const beads=Array.from(strand.children)
+const charm=document.querySelector('#pendant').parentNode
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const step=lengthOfString/beadCount
+// Cache the curve once so the moving beads keep a constant spacing.
+const sampleStep=4
+const samples=Array.from({length:Math.ceil(lengthOfString/sampleStep)+1},(_,i)=>line.getPointAtLength(i*sampleStep))
+line.style.strokeDasharray=lengthOfString
+function drawString(progress){
+ const tip=lengthOfString*progress
+ line.style.strokeDashoffset=lengthOfString-tip
+ for(let i=0;i<beads.length;i++){
+  const d=tip-(beadCount-i)*step
+  const bead=beads[i]
+  if(d<-.001){bead.style.display='none';continue}
+  bead.style.display=''
+  const k=Math.max(0,Math.floor(d/sampleStep)),a=samples[k],b=samples[k+1]||a
+  const f=(d-k*sampleStep)/Math.min(sampleStep,lengthOfString-k*sampleStep||1)
+  bead.setAttribute('transform','translate('+(a.x+(b.x-a.x)*f)+' '+(a.y+(b.y-a.y)*f)+')')
+ }
+ charm.style.opacity=Math.max(0,(progress-.988)/.012)
+}
+let frame,visible=false
+function runString(){
+ cancelAnimationFrame(frame)
+ plan.classList.remove('playing')
+ if(motion.matches){drawString(1);return}
+ drawString(0)
+ if(!visible)return
+ let start
+ function move(now){
+  if(start===undefined)start=now
+  const t=Math.min(1,(now-start)/2350)
+  drawString(t<.8?t/.9:1-(1-t)**2/.36)
+  if(t<1)frame=requestAnimationFrame(move)
+  else plan.classList.add('playing')
+ }
+ frame=requestAnimationFrame(move)
+}
+runString()
+motion.addEventListener('change',runString)
+new IntersectionObserver(entries=>{
+ const entry=entries[entries.length-1]
+ const next=entry.isIntersecting
+ if(next!==visible){visible=next;runString()}
+},{rootMargin:'45px 0px'}).observe(plan)
+},{rootMargin:'700px 0px'})
+initTiming.observe(document.querySelector('.plan'))
+function tick(){
+ const t=Math.max(0,Math.floor((Date.parse('2027-06-27T11:30:00+05:00')-Date.now())/1000))
+ document.querySelector('#timer').innerHTML=[t/86400,t/3600%24,t/60%60,t%60].map((n,i)=>'<div>'+String(Math.floor(n)).padStart(2,'0')+'<small>'+['дней','часов','минут','секунд'][i]+'</small></div>').join('')
+}
+tick()
+let clockInterval
+new IntersectionObserver(([entry])=>{
+ clearInterval(clockInterval)
+ if(entry.isIntersecting){tick();clockInterval=setInterval(tick,1000)}
+}).observe(document.querySelector('footer'))
+const animations=new IntersectionObserver(entries=>{
+ for(const entry of entries)entry.target.classList.toggle('offscreen',!entry.isIntersecting)
+})
+for(const el of document.querySelectorAll('body>header,.winter,#rsvp'))animations.observe(el)
+for(let i=0,row;i<35;i++){
+if(i%7===0)row=document.querySelector('tbody').insertRow()
+const cell=row.insertCell()
+if(i<1||i>30)continue
+cell.textContent=i
+if(i===27){cell.setAttribute('aria-label','27 июня, день свадьбы');cell.innerHTML+='<svg viewBox="0 0 70 60"><path d="M42 55C25 49 1 32 6 16C10 2 28 5 35 21C44 1 64 1 64 17Q64 32 40 56"/></svg>'}
+}
+</script></html>
+
+
+
