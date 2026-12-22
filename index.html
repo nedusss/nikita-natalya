@@ -585,46 +585,6 @@ window.addEventListener('pageshow',syncOther)
 syncOther()
 form.oninput=()=>out.textContent=''
 const SHEET_URL='https://script.google.com/macros/s/AKfycbx3ckETy3kJhyS213EkVpLDTKRNul__tKb71rsCTJ09Cl8PzTqWv5M2ePj4y89KvJE/exec'
-/* check-start */
-if(SHEET_URL.startsWith('https:')){
- const section=document.getElementById('rsvp')
- const notice=document.createElement('p')
- notice.setAttribute('role','status')
- notice.textContent='Проверяем связь с таблицей…'
- const retry=document.createElement('button')
- retry.type='button'
- retry.textContent='Повторить'
- form.before(notice,retry)
- form.hidden=true
- retry.hidden=true
- let checking=false
- async function connect(){
-  if(checking||!form.hidden)return
-  checking=true
-  retry.hidden=true
-  notice.textContent='Проверяем связь с таблицей…'
-  const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),15000)
-  try{
-   const response=await fetch(SHEET_URL,{cache:'no-store',signal:controller.signal})
-   if(!response.ok||!(await response.text()).includes('подключена к таблице'))throw Error()
-   notice.remove()
-   retry.remove()
-   form.hidden=false
-   window.removeEventListener('online',connect)
-  }catch{
-   notice.textContent='Не удалось подключиться. Попробуйте открыть анкету ещё раз.'
-   retry.hidden=false
-  }finally{clearTimeout(timer);checking=false}
- }
- retry.onclick=connect
- window.addEventListener('online',connect)
- const preload=new IntersectionObserver(([entry])=>{
-  if(entry.isIntersecting){preload.disconnect();connect()}
- },{rootMargin:'1600px 0px'})
- preload.observe(section)
-}
-/* check-end */
 form.onsubmit=async e=>{
  e.preventDefault()
  const submit=form.querySelector('button')
@@ -642,11 +602,21 @@ form.onsubmit=async e=>{
  submit.disabled=true
  out.textContent='Отправляем…'
  try{
-  const controller=new AbortController()
-  const timeout=setTimeout(()=>controller.abort(),25000)
-  const response=await fetch(SHEET_URL,{method:'POST',body,signal:controller.signal}).finally(()=>clearTimeout(timeout))
-  if(!response.ok||!(await response.json()).ok)throw Error()
-  out.textContent='Спасибо за ответ!'
+  for(let attempt=0;attempt<2;attempt++){
+   const controller=new AbortController()
+   const timeout=setTimeout(()=>controller.abort(),25000)
+   try{
+    const response=await fetch(SHEET_URL,{method:'POST',body,credentials:'omit',signal:controller.signal})
+    if(!response.ok)throw Error()
+    const result=await response.json()
+    out.textContent=result.ok===true?'Спасибо за ответ!':'Проверьте заполненные поля и повторите отправку.'
+    return
+   }catch(error){
+    if(attempt)throw error
+    out.textContent='Повторяем отправку…'
+    await new Promise(resolve=>setTimeout(resolve,1500))
+   }finally{clearTimeout(timeout)}
+  }
  }catch{
   out.textContent='Не удалось подтвердить отправку. Попробуйте ещё раз.'
  }finally{submit.disabled=false}
